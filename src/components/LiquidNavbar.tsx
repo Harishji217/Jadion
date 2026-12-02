@@ -66,9 +66,12 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
 
   return (
     <header className="pointer-events-none fixed left-0 right-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 sm:gap-3">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 sm:gap-3">
+        {/* Symmetric left spacer on sm+ keeps the navigation bar mathematically dead-center */}
+        <div aria-hidden="true" className="hidden shrink-0 sm:block sm:w-11" />
+
         {/* Floating Liquid Glass Menu Bar */}
-        <div className="pointer-events-auto min-w-0 flex-1 lg:mx-auto lg:max-w-5xl">
+        <div className="pointer-events-auto min-w-0 flex-1 lg:max-w-5xl">
           <motion.nav
             initial={{ y: -22, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}

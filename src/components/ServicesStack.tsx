@@ -99,12 +99,7 @@ function StackedServiceCard({
   const scale = useTransform(
     stackProgress,
     [fadeStart, fadeEnd],
-    [1, isLast ? 1 : 0.95]
-  );
-  const contentOpacity = useTransform(
-    stackProgress,
-    [fadeStart, fadeEnd],
-    [1, isLast ? 1 : 0.2]
+    [1, isLast ? 1 : 0.96]
   );
 
   return (
@@ -137,8 +132,7 @@ function StackedServiceCard({
           }}
         />
 
-        <motion.div
-          style={{ opacity: contentOpacity, willChange: "opacity" }}
+        <div
           className="relative z-10 grid gap-4 sm:gap-6 lg:grid-cols-12 lg:items-center lg:gap-8"
         >
           <div className="min-w-0 lg:col-span-7">
@@ -194,7 +188,7 @@ function StackedServiceCard({
           <div className="min-w-0 lg:col-span-5">
             <ServiceCardVisual service={service} />
           </div>
-        </motion.div>
+        </div>
       </motion.div>
     </div>
   );
