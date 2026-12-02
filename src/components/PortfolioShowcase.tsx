@@ -28,17 +28,17 @@ const CATEGORIES: ProjectCategory[] = [
 
 function MobileAppPreview({ project }: { project: ProjectItem }) {
   return (
-    <div className="keep-dark relative flex h-[230px] items-center justify-center overflow-hidden rounded-b-xl bg-[#07090d] px-4 py-3 text-[#efebda] sm:h-[245px]">
+    <div className="keep-dark relative flex h-[200px] items-center justify-center overflow-hidden rounded-b-xl bg-[#07090d] px-4 py-3 text-[#efebda] sm:h-[245px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(34,197,94,0.16),transparent_65%)]"
       />
-      <div className="relative flex h-full w-[178px] flex-col justify-between rounded-[24px] border border-white/20 bg-[#0d1118] p-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.8)]">
+      <div className="relative flex h-full w-[166px] flex-col justify-between rounded-[22px] border border-white/20 bg-[#0d1118] p-3 shadow-[0_18px_40px_rgba(0,0,0,0.8)] sm:w-[178px] sm:rounded-[24px] sm:p-3.5">
         <div className="mx-auto h-1 w-10 rounded-full bg-white/20" />
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#22c55e]/20 text-[#4ade80]">
-              <Smartphone className="h-3.5 w-3.5" />
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#22c55e]/20 text-[#4ade80] sm:h-7 sm:w-7">
+              <Smartphone className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-[#22c55e]/15 px-2 py-0.5 font-mono text-[9px] text-[#4ade80]">
               <Wifi className="h-2.5 w-2.5" />
@@ -46,18 +46,18 @@ function MobileAppPreview({ project }: { project: ProjectItem }) {
             </span>
           </div>
           <div>
-            <div className="font-mono text-[9px] uppercase tracking-wider text-[#efebda]/55">
+            <div className="font-mono text-[8px] uppercase tracking-wider text-[#efebda]/55 sm:text-[9px]">
               Android Telemetry
             </div>
-            <div className="font-[family-name:var(--font-display)] text-sm font-bold text-white">
+            <div className="font-[family-name:var(--font-display)] text-xs font-bold text-white sm:text-sm">
               {project.title}
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
               <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-[#22c55e] to-[#4ade80]" />
             </div>
-            <div className="flex justify-between font-mono text-[9px] text-[#efebda]/60">
+            <div className="flex justify-between font-mono text-[8px] text-[#efebda]/60 sm:text-[9px]">
               <span>Mobile + Wi-Fi</span>
               <span>Active</span>
             </div>
@@ -68,7 +68,7 @@ function MobileAppPreview({ project }: { project: ProjectItem }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="inline-flex items-center justify-center gap-1 rounded-full bg-[#22c55e]/20 px-2.5 py-1.5 font-mono text-[10px] font-semibold text-[#4ade80] transition hover:bg-[#22c55e]/30"
+          className="inline-flex items-center justify-center gap-1 rounded-full bg-[#22c55e]/20 px-2.5 py-1 font-mono text-[9px] font-semibold text-[#4ade80] transition hover:bg-[#22c55e]/30 sm:py-1.5 sm:text-[10px]"
         >
           <span>View Repo</span>
           <ArrowUpRight className="h-3 w-3" />
@@ -90,7 +90,6 @@ function ProjectMockScreen({
   const [shouldMount, setShouldMount] = useState(false);
   const [iframeLoaded, setIframeLoaded] = useState(false);
 
-  // Stagger iframe mounts slightly once in view so 5 sites never choke initial page load
   useEffect(() => {
     if (!project.hasLiveEmbed || !inView) return;
     const mountTimer = window.setTimeout(() => {
@@ -108,15 +107,15 @@ function ProjectMockScreen({
   return (
     <div
       ref={frameRef}
-      className="keep-dark relative overflow-hidden rounded-2xl border border-white/12 bg-[#0b0d13] text-[#efebda]"
+      className="keep-dark relative w-full overflow-hidden rounded-2xl border border-white/12 bg-[#0b0d13] text-[#efebda]"
     >
       {/* Top Browser Bar */}
-      <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-black/55 px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-black/55 px-3 py-2 sm:px-3.5 sm:py-2.5">
         <div className="flex min-w-0 items-center gap-1.5">
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#ff5f57]" />
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#febc2e]" />
           <span className="h-2 w-2 shrink-0 rounded-full bg-[#28c840]" />
-          <span className="ml-2 truncate font-mono text-[10px] text-[#efebda]/65">
+          <span className="ml-1.5 truncate font-mono text-[10px] text-[#efebda]/65 sm:ml-2">
             {project.domainLabel}
           </span>
         </div>
@@ -129,15 +128,15 @@ function ProjectMockScreen({
           className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#22c55e]/15 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-[#4ade80] transition hover:bg-[#22c55e]/25"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
-          {project.hasLiveEmbed ? "Live Demo" : "GitHub"}
+          {project.hasLiveEmbed ? "Live" : "GitHub"}
         </a>
       </div>
 
-      {/* Automatic Finite Live Preview for Websites & Web Apps (zero scrollbars) */}
+      {/* Automatic Scrollable Live Preview for Websites & Web Apps (zero visible scrollbars) */}
       {project.hasLiveEmbed ? (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="relative h-[230px] w-full overflow-hidden rounded-b-xl bg-[#07080b] sm:h-[245px]"
+          className="relative h-[200px] w-full overflow-hidden rounded-b-xl bg-[#07080b] [clip-path:inset(0)] sm:h-[245px]"
         >
           {!iframeLoaded && (
             <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] overflow-hidden bg-white/10">
@@ -155,7 +154,7 @@ function ProjectMockScreen({
               src={project.liveUrl}
               title={`${project.title} live preview`}
               onLoad={() => setIframeLoaded(true)}
-              className="h-[calc(166.67%+34px)] w-[calc(166.67%+34px)] origin-top-left scale-[0.6] border-0 bg-[#07080b]"
+              className="h-[calc(192.3%+34px)] w-[calc(192.3%+34px)] origin-top-left scale-[0.52] border-0 bg-[#07080b] sm:h-[calc(166.67%+34px)] sm:w-[calc(166.67%+34px)] sm:scale-[0.6]"
             />
           ) : (
             <div className="flex h-full flex-col justify-between p-4">
@@ -193,29 +192,29 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
       : PROJECTS.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="work" className="relative py-16 sm:py-24">
+    <section id="work" className="relative py-12 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Header + Liquid Glass Filter Tabs */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
+        {/* Header + Single-Row Liquid Glass Filter Tabs */}
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
             <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#f14c2f]">
               Selected Work — Live Launches
             </div>
-            <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#efebda] sm:text-5xl">
+            <h2 className="mt-2 font-[family-name:var(--font-display)] text-[clamp(1.7rem,6.5vw,3rem)] font-bold leading-tight tracking-tight text-[#efebda]">
               Built to Ship.{" "}
               <span className="text-[#f14c2f]">Live in Production.</span>
             </h2>
-            <p className="mt-3 max-w-xl text-sm text-[#efebda]/68 sm:text-base">
+            <p className="mt-2.5 max-w-xl text-sm text-[#efebda]/68 sm:mt-3 sm:text-base">
               Real websites, full-stack web apps, and native mobile builds
               running live in production today.
             </p>
           </div>
 
-          {/* Liquid-glass layoutId sliding selection pills */}
+          {/* Single-row Liquid Glass Filter Bar (fits cleanly on mobile without wrapping) */}
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="liquid-glass inline-flex flex-wrap items-center gap-1 self-start rounded-full p-1.5"
+            className="liquid-glass no-scrollbar inline-flex max-w-full flex-nowrap items-center gap-1 self-start overflow-x-auto rounded-full p-1 sm:p-1.5"
           >
             {CATEGORIES.map((category) => {
               const isSelected = selectedCategory === category;
@@ -226,7 +225,7 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedCategory(category)}
-                  className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-[13px] ${
+                  className={`relative shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors sm:px-4 sm:py-2 sm:text-[13px] ${
                     isSelected
                       ? "text-white"
                       : "text-[#efebda]/65 hover:text-[#efebda]"
@@ -246,9 +245,9 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
           </div>
         </div>
 
-        {/* Portfolio Grid */}
+        {/* Concise Portfolio Grid (min-w-0 prevents right-edge mobile shift) */}
         <div
-          className={`mt-10 grid gap-6 md:grid-cols-2 ${
+          className={`mt-8 grid gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2 ${
             filteredProjects.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
           }`}
         >
@@ -264,24 +263,24 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
                 whileTap={{ scale: 0.985 }}
                 onMouseMove={updateCursorGlow}
                 onClick={() => setActiveProject(project)}
-                className="liquid-glass-strong cursor-glow-surface group relative flex cursor-pointer flex-col justify-between rounded-[26px] p-4 transition-colors hover:border-white/25"
+                className="liquid-glass-strong cursor-glow-surface group relative flex min-w-0 w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[22px] p-3.5 transition-colors hover:border-white/25 sm:rounded-[26px] sm:p-4"
               >
-                <div className="relative z-10">
+                <div className="relative z-10 min-w-0">
                   <ProjectMockScreen project={project} index={idx} />
 
-                  <div className="mt-5 px-1">
+                  <div className="mt-4 px-0.5 sm:mt-5 sm:px-1">
                     <div className="flex items-start justify-between gap-3">
-                      <div>
+                      <div className="min-w-0">
                         <span
                           className="inline-block font-mono text-[10px] uppercase tracking-widest"
                           style={{ color: project.accentColor }}
                         >
                           {project.category}
                         </span>
-                        <h3 className="mt-0.5 font-[family-name:var(--font-display)] text-xl font-bold text-white transition-colors group-hover:text-[#f14c2f]">
+                        <h3 className="mt-0.5 truncate font-[family-name:var(--font-display)] text-lg font-bold text-white transition-colors group-hover:text-[#f14c2f] sm:text-xl">
                           {project.title}
                         </h3>
-                        <p className="mt-0.5 font-mono text-[11px] text-[#efebda]/55">
+                        <p className="mt-0.5 truncate font-mono text-[10px] text-[#efebda]/55 sm:text-[11px]">
                           {project.subtitle}
                         </p>
                       </div>
@@ -293,25 +292,25 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
                           aria-label={`Open ${project.title} live website`}
-                          className="liquid-glass-pill flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#efebda] transition hover:border-[#f14c2f] hover:bg-[#f14c2f] hover:text-white"
+                          className="liquid-glass-pill flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#efebda] transition hover:border-[#f14c2f] hover:bg-[#f14c2f] hover:text-white sm:h-9 sm:w-9"
                         >
-                          <ExternalLink className="h-4 w-4" />
+                          <ExternalLink className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                         </a>
                       </Magnetic>
                     </div>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[#efebda]/70">
+                    <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#efebda]/70 sm:mt-3 sm:text-sm">
                       {project.solution}
                     </p>
                   </div>
                 </div>
 
-                <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-1 pt-4">
+                <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-0.5 pt-3 sm:mt-5 sm:px-1 sm:pt-4">
                   <div className="flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
+                    {project.tags.slice(0, 2).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-[#efebda]/75"
+                        className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-[#efebda]/75 sm:px-2.5 sm:py-1 sm:text-[11px]"
                       >
                         {tag}
                       </span>
@@ -347,13 +346,13 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
               transition={{ type: "spring", stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="liquid-glass-strong no-scrollbar relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl p-6 sm:rounded-3xl sm:p-8"
+              className="liquid-glass-strong keep-dark no-scrollbar relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl p-5 text-[#efebda] sm:rounded-3xl sm:p-8"
             >
               <button
                 type="button"
                 onClick={() => setActiveProject(null)}
                 aria-label="Close case study"
-                className="liquid-glass-pill absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full text-[#efebda] hover:text-white"
+                className="liquid-glass-pill absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-[#efebda] hover:text-white sm:right-5 sm:top-5"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -371,14 +370,14 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
               {activeProject.hasLiveEmbed && (
                 <div className="keep-dark mt-5 overflow-hidden rounded-2xl border border-white/15 bg-[#07080b] text-[#efebda]">
                   <div className="flex items-center justify-between border-b border-white/10 bg-black/50 px-3.5 py-2">
-                    <span className="font-mono text-[11px] text-[#efebda]/70">
+                    <span className="truncate font-mono text-[11px] text-[#efebda]/70">
                       {activeProject.domainLabel}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#4ade80]">
+                    <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-[#4ade80]">
                       Live Preview
                     </span>
                   </div>
-                  <div className="h-[300px] w-full overflow-hidden sm:h-[340px]">
+                  <div className="h-[240px] w-full overflow-hidden sm:h-[340px]">
                     <iframe
                       src={activeProject.liveUrl}
                       title={`${activeProject.title} full live preview`}

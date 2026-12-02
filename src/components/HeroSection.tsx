@@ -86,7 +86,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-screen overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32 lg:pb-28 lg:pt-36"
+      className="relative overflow-hidden pb-12 pt-24 sm:pb-16 sm:pt-32 lg:pb-20 lg:pt-36"
     >
       {/* Architect background grid + interactive cursor ambient spotlight */}
       <div
@@ -103,14 +103,14 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
         className="pointer-events-none absolute -top-40 right-[-10%] h-[420px] w-[420px] rounded-full bg-[#f14c2f]/12 blur-[120px]"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
-        {/* Left Editorial Column */}
-        <div className="lg:col-span-6">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12">
+        {/* Left Editorial Column (min-w-0 prevents mobile grid overflow) */}
+        <div className="min-w-0 w-full lg:col-span-6">
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-[#efebda] sm:text-5xl lg:text-[3.65rem]"
+            className="font-[family-name:var(--font-display)] text-[clamp(1.85rem,6.8vw,3.65rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#efebda]"
           >
             We Build Software &amp; Websites{" "}
             <span className="text-[#f14c2f]">Clients Can&apos;t Ignore.</span>
@@ -120,7 +120,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.28 }}
-            className="mt-5 max-w-xl text-base leading-relaxed text-[#efebda]/72 sm:text-lg"
+            className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#efebda]/72 sm:mt-5 sm:text-lg"
           >
             Jadion is a modern engineering &amp; product agency crafting custom{" "}
             <span className="font-medium text-[#efebda]">websites</span>,{" "}
@@ -135,13 +135,13 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.38 }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5"
           >
             <Magnetic strength={0.28}>
               <button
                 type="button"
                 onClick={onStartProject}
-                className="liquid-glass-cta group inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+                className="liquid-glass-cta group inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -151,7 +151,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
             <Magnetic strength={0.24}>
               <a
                 href="#work"
-                className="liquid-glass cursor-glow-surface group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium text-[#efebda] transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08]"
+                className="liquid-glass cursor-glow-surface group inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-medium text-[#efebda] transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] sm:px-6 sm:py-3.5 sm:text-sm"
                 onMouseMove={updateCursorGlow}
               >
                 <span>View Work</span>
@@ -161,27 +161,27 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
           </motion.div>
         </div>
 
-        {/* Right Interactive Finite Live Website Stage + Separate Capability Badges Below */}
+        {/* Right Interactive Live Website Stage + Separate Capability Badges Below (min-w-0 locks width cleanly inside mobile screen) */}
         <motion.div
           initial={{ opacity: 0, y: 28, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="relative lg:col-span-6"
+          className="relative min-w-0 w-full lg:col-span-6"
         >
           <motion.div
             style={{ x: stageX, y: stageY }}
             onMouseMove={updateCursorGlow}
-            className="liquid-glass-strong cursor-glow-surface relative rounded-[28px] p-3 sm:p-4"
+            className="liquid-glass-strong cursor-glow-surface relative w-full overflow-hidden rounded-[24px] p-2.5 sm:rounded-[28px] sm:p-4"
           >
             {/* Browser Top Chrome */}
-            <div className="keep-dark relative z-10 flex items-center justify-between gap-2 rounded-t-2xl border-b border-white/10 bg-[#0b0d13] px-3.5 py-2.5 text-[#efebda]">
+            <div className="keep-dark relative z-10 flex items-center justify-between gap-2 rounded-t-2xl border-b border-white/10 bg-[#0b0d13] px-3 py-2 text-[#efebda] sm:px-3.5 sm:py-2.5">
               <div className="flex shrink-0 items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                <span className="h-2 w-2 rounded-full bg-[#ff5f57] sm:h-2.5 sm:w-2.5" />
+                <span className="h-2 w-2 rounded-full bg-[#febc2e] sm:h-2.5 sm:w-2.5" />
+                <span className="h-2 w-2 rounded-full bg-[#28c840] sm:h-2.5 sm:w-2.5" />
               </div>
 
-              <div className="flex max-w-[190px] items-center gap-1.5 truncate rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 font-mono text-[11px] text-[#efebda]/85 sm:max-w-xs">
+              <div className="flex min-w-0 max-w-[160px] items-center gap-1.5 truncate rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 font-mono text-[10px] text-[#efebda]/85 sm:max-w-xs sm:px-3 sm:text-[11px]">
                 <Globe2 className="h-3 w-3 shrink-0 text-[#f14c2f]" />
                 <span className="truncate">{activeProject.domainLabel}</span>
               </div>
@@ -190,7 +190,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
                 href={activeProject.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#22c55e]/30 bg-[#22c55e]/10 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[#4ade80] transition hover:bg-[#22c55e]/20"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#22c55e]/30 bg-[#22c55e]/10 px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-wider text-[#4ade80] transition hover:bg-[#22c55e]/20 sm:gap-1.5 sm:px-2.5 sm:text-[10px]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
                 <span>Live</span>
@@ -198,8 +198,8 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
               </a>
             </div>
 
-            {/* Finite Scrollbar-Free Live Website Viewport */}
-            <div className="keep-dark relative z-10 h-[330px] w-full overflow-hidden rounded-b-2xl bg-[#090b10] sm:h-[385px]">
+            {/* Scrollable Live Website Viewport with clipped scrollbars */}
+            <div className="keep-dark relative z-10 h-[250px] w-full overflow-hidden rounded-b-2xl bg-[#090b10] [clip-path:inset(0)] sm:h-[385px]">
               {isIframeLoading && (
                 <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] overflow-hidden bg-white/10">
                   <motion.div
@@ -216,13 +216,13 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
                 src={activeProject.liveUrl}
                 title={`${activeProject.title} live website`}
                 onLoad={() => setLoadedUrl(activeProject.liveUrl)}
-                className="h-[calc(142.86%+28px)] w-[calc(142.86%+28px)] origin-top-left scale-[0.7] border-0 bg-[#07080b]"
+                className="h-[calc(181.82%+34px)] w-[calc(181.82%+34px)] origin-top-left scale-[0.55] border-0 bg-[#07080b] sm:h-[calc(142.86%+28px)] sm:w-[calc(142.86%+28px)] sm:scale-[0.7]"
                 loading="eager"
               />
             </div>
 
-            {/* Project Quick Switcher Strip (Zero scrollbars) */}
-            <div className="relative z-10 mt-2.5 pt-1">
+            {/* Project Quick Switcher Strip */}
+            <div className="relative z-10 mt-2 pt-1 sm:mt-2.5">
               <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
                 {liveProjects.map((proj, idx) => {
                   const isActive = idx === activeIndex;
@@ -231,7 +231,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
                       key={proj.id}
                       type="button"
                       onClick={() => setActiveIndex(idx)}
-                      className={`relative shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors ${
+                      className={`relative shrink-0 rounded-full px-2.5 py-1 text-[10px] font-medium transition-colors sm:px-3 sm:py-1.5 sm:text-[11px] ${
                         isActive
                           ? "text-white"
                           : "text-[#efebda]/60 hover:text-[#efebda]"
@@ -253,7 +253,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
           </motion.div>
 
           {/* Completely Separate Cursor-Reactive Capability Pills Row Below Browser Stage */}
-          <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:mt-4 sm:grid-cols-3 sm:gap-2.5">
             {HERO_FLOATING_BADGES.map((badge, i) => {
               const Icon = badgeIcons[i] ?? Terminal;
               return (
@@ -264,7 +264,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
                   whileTap={{ scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 360, damping: 24 }}
                   onMouseMove={updateCursorGlow}
-                  className="liquid-glass-pill cursor-glow-surface flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5"
+                  className="liquid-glass-pill cursor-glow-surface flex items-center gap-2.5 rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5"
                 >
                   <span className="relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#f14c2f]/20 text-[#f14c2f]">
                     <Icon className="h-3.5 w-3.5" />

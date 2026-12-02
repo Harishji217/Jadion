@@ -54,7 +54,7 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
 
           <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="min-w-0 lg:col-span-7">
-              <h2 className="font-[family-name:var(--font-impact)] text-[1.9rem] font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h2 className="font-[family-name:var(--font-impact)] text-[clamp(1.75rem,6.5vw,3.75rem)] font-extrabold uppercase leading-[0.98] tracking-tight text-white">
                 Ready to Bring Your{" "}
                 <span className="text-[#f14c2f]">Vision to Life?</span>
               </h2>
@@ -155,7 +155,7 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
                       placeholder="Your Name"
                       value={quickName}
                       onChange={(e) => setQuickName(e.target.value)}
-                      className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-[#efebda]/40 outline-none focus:border-[#f14c2f]"
+                      className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-base text-white placeholder-[#efebda]/40 outline-none focus:border-[#f14c2f] sm:text-sm"
                     />
                     <input
                       type="email"
@@ -163,7 +163,7 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
                       placeholder="you@company.com"
                       value={quickEmail}
                       onChange={(e) => setQuickEmail(e.target.value)}
-                      className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-[#efebda]/40 outline-none focus:border-[#f14c2f]"
+                      className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-base text-white placeholder-[#efebda]/40 outline-none focus:border-[#f14c2f] sm:text-sm"
                     />
                     <textarea
                       rows={3}
@@ -171,7 +171,7 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
                       placeholder="Tell us about your website, app, or software idea..."
                       value={quickNote}
                       onChange={(e) => setQuickNote(e.target.value)}
-                      className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-[#efebda]/40 outline-none focus:border-[#f14c2f]"
+                      className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-base text-white placeholder-[#efebda]/40 outline-none focus:border-[#f14c2f] sm:text-sm"
                     />
 
                     <button
@@ -282,7 +282,7 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
             transition={{ duration: 0.55 }}
             className="mt-12 border-t border-[#07080b]/15 pt-6"
           >
-            <div className="font-[family-name:var(--font-impact)] text-[clamp(3.2rem,14vw,9.5rem)] font-extrabold uppercase leading-[0.86] tracking-tight text-[#07080b]">
+            <div className="font-[family-name:var(--font-impact)] text-[clamp(2.4rem,13vw,9.5rem)] font-extrabold uppercase leading-[0.86] tracking-tight text-[#07080b]">
               WE ARE JADION
             </div>
           </motion.div>

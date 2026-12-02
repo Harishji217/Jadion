@@ -65,15 +65,16 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
   const isLight = theme === "light";
 
   return (
-    <>
-      <header className="pointer-events-none fixed left-0 right-0 top-0 z-50 pl-3 pr-14 pt-3 sm:px-16 sm:pt-4 xl:px-6">
-        <div className="pointer-events-auto mx-auto max-w-5xl">
+    <header className="pointer-events-none fixed left-0 right-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 sm:gap-3">
+        {/* Floating Liquid Glass Menu Bar */}
+        <div className="pointer-events-auto min-w-0 flex-1 lg:mx-auto lg:max-w-5xl">
           <motion.nav
             initial={{ y: -22, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             aria-label="Primary navigation"
-            className={`relative flex items-center justify-between gap-3 rounded-full px-3.5 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 ${
+            className={`relative flex items-center justify-between gap-2 rounded-full px-3 py-1.5 sm:px-5 sm:py-2.5 transition-all duration-300 ${
               scrolled ? "liquid-glass-strong" : "liquid-glass"
             }`}
           >
@@ -86,7 +87,7 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
             {/* Brand Wordmark */}
             <a
               href="#top"
-              className="group flex shrink-0 items-center gap-2.5 rounded-full px-1.5 py-1"
+              className="group flex shrink-0 items-center gap-2 rounded-full px-1 py-0.5"
             >
               <Image
                 src={
@@ -98,7 +99,7 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
                 width={878}
                 height={332}
                 priority
-                className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-8"
+                className="h-5 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-8"
               />
               <span
                 className={`hidden whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider xl:inline-flex ${
@@ -154,15 +155,16 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
             </ul>
 
             {/* Right CTA + Mobile Toggle */}
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <Magnetic strength={0.22}>
                 <button
                   type="button"
                   onClick={onStartProject}
-                  className="liquid-glass-cta group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold tracking-wide text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] sm:px-5 sm:text-[13px]"
+                  className="liquid-glass-cta group inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] sm:gap-1.5 sm:px-5 sm:py-2 sm:text-[13px]"
                 >
-                  <span>Start a Project</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <span className="max-[379px]:hidden">Start a Project</span>
+                  <span className="min-[380px]:hidden">Start</span>
+                  <ArrowUpRight className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-3.5 sm:w-3.5" />
                 </button>
               </Magnetic>
 
@@ -171,7 +173,7 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
                 onClick={() => setMobileOpen((prev) => !prev)}
                 aria-expanded={mobileOpen}
                 aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border shadow-md transition lg:hidden ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border shadow-md transition sm:h-9 sm:w-9 lg:hidden ${
                   isLight
                     ? "border-[#15171e]/20 bg-white/85 text-[#15171e] hover:border-[#15171e]/40"
                     : "border-white/25 bg-[#161923] text-[#efebda] hover:border-white/40 hover:text-white"
@@ -228,28 +230,28 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
             )}
           </AnimatePresence>
         </div>
-      </header>
 
-      {/* Standalone Light/Dark Mode Toggle completely outside the menu bar at top-right */}
-      <div className="fixed right-3 top-4 z-50 sm:right-5 sm:top-5">
-        <Magnetic strength={0.28}>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
-            title={isLight ? "Switch to Dark Mode" : "Switch to Light Mode"}
-            className={`liquid-glass-pill flex h-10 w-10 items-center justify-center rounded-full shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 ${
-              isLight ? "text-[#15171e]" : "text-[#efebda]"
-            }`}
-          >
-            {isLight ? (
-              <Moon className="h-4 w-4 text-[#15171e]" />
-            ) : (
-              <Sun className="h-4 w-4 text-[#f14c2f]" />
-            )}
-          </button>
-        </Magnetic>
+        {/* Standalone Light/Dark Mode Toggle completely outside the menu bar */}
+        <div className="pointer-events-auto shrink-0 self-center">
+          <Magnetic strength={0.28}>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
+              title={isLight ? "Switch to Dark Mode" : "Switch to Light Mode"}
+              className={`liquid-glass-pill flex h-9 w-9 items-center justify-center rounded-full shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 sm:h-11 sm:w-11 ${
+                isLight ? "text-[#15171e]" : "text-[#efebda]"
+              }`}
+            >
+              {isLight ? (
+                <Moon className="h-4 w-4 text-[#15171e]" />
+              ) : (
+                <Sun className="h-4 w-4 text-[#f14c2f]" />
+              )}
+            </button>
+          </Magnetic>
+        </div>
       </div>
-    </>
+    </header>
   );
 }
