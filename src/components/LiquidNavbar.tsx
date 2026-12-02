@@ -162,8 +162,8 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
                   onClick={onStartProject}
                   className="liquid-glass-cta group inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] sm:gap-1.5 sm:px-5 sm:py-2 sm:text-[13px]"
                 >
-                  <span className="max-[379px]:hidden">Start a Project</span>
-                  <span className="min-[380px]:hidden">Start</span>
+                  <span className="hidden sm:inline">Start a Project</span>
+                  <span className="sm:hidden">Start</span>
                   <ArrowUpRight className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-3.5 sm:w-3.5" />
                 </button>
               </Magnetic>

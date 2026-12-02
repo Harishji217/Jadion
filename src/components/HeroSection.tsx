@@ -216,7 +216,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
                 src={activeProject.liveUrl}
                 title={`${activeProject.title} live website`}
                 onLoad={() => setLoadedUrl(activeProject.liveUrl)}
-                className="block h-[181.82%] w-[181.82%] origin-top-left scale-[0.55] border-0 bg-[#07080b] sm:h-[142.86%] sm:w-[142.86%] sm:scale-[0.7]"
+                className="block h-full w-full border-0 bg-[#07080b]"
                 loading="eager"
               />
             </div>

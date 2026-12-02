@@ -154,7 +154,7 @@ function ProjectMockScreen({
               src={project.liveUrl}
               title={`${project.title} live preview`}
               onLoad={() => setIframeLoaded(true)}
-              className="block h-[192.31%] w-[192.31%] origin-top-left scale-[0.52] border-0 bg-[#07080b] sm:h-[166.67%] sm:w-[166.67%] sm:scale-[0.6]"
+              className="block h-full w-full border-0 bg-[#07080b]"
             />
           ) : (
             <div className="flex h-full flex-col justify-between p-4">
@@ -381,7 +381,7 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
                     <iframe
                       src={activeProject.liveUrl}
                       title={`${activeProject.title} full live preview`}
-                      className="block h-[133.33%] w-[133.33%] origin-top-left scale-[0.75] border-0 bg-[#07080b]"
+                      className="block h-full w-full border-0 bg-[#07080b]"
                     />
                   </div>
                 </div>
