@@ -23,14 +23,20 @@ export function SmoothScroll() {
     };
     rafId = window.requestAnimationFrame(raf);
 
-    // Smooth anchor navigation via Lenis
+    // Smooth anchor navigation via Lenis for both #section and /#section on homepage
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      const anchor = target?.closest("a") as HTMLAnchorElement | null;
       if (!anchor) return;
       const href = anchor.getAttribute("href");
-      if (!href || href === "#") return;
-      const el = document.querySelector(href);
+      if (!href) return;
+
+      const isRootAnchor = href.startsWith("/#") && window.location.pathname === "/";
+      const isHashAnchor = href.startsWith("#") && href !== "#";
+      if (!isRootAnchor && !isHashAnchor) return;
+
+      const selector = isRootAnchor ? href.slice(1) : href;
+      const el = document.querySelector(selector);
       if (el) {
         e.preventDefault();
         lenis.scrollTo(el as HTMLElement, { offset: -20, duration: 1.15 });

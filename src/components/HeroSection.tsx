@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { HERO_FLOATING_BADGES, PROJECTS } from "@/data/jadion";
 import { Magnetic, updateCursorGlow } from "@/components/Magnetic";
+import { ScaledLivePreview } from "@/components/ScaledLivePreview";
 
 interface HeroSectionProps {
   onStartProject: () => void;
@@ -171,8 +172,14 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
           <motion.div
             style={{ x: stageX, y: stageY }}
             onMouseMove={updateCursorGlow}
-            className="liquid-glass-strong cursor-glow-surface relative w-full overflow-hidden rounded-[24px] p-2.5 sm:rounded-[28px] sm:p-4"
+            className="cursor-glow-surface relative w-full overflow-hidden rounded-[24px] p-2.5 sm:rounded-[28px] sm:p-4"
           >
+            {/* Keep backdrop-filter on a sibling surface rather than wrapping the iframe */}
+            <div
+              aria-hidden="true"
+              className="liquid-glass-strong pointer-events-none absolute inset-0 rounded-[24px] sm:rounded-[28px]"
+            />
+
             {/* Browser Top Chrome */}
             <div className="keep-dark relative z-10 flex items-center justify-between gap-2 rounded-t-2xl border-b border-white/10 bg-[#0b0d13] px-3 py-2 text-[#efebda] sm:px-3.5 sm:py-2.5">
               <div className="flex shrink-0 items-center gap-1.5">
@@ -198,8 +205,8 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
               </a>
             </div>
 
-            {/* Scrollable Live Website Viewport strictly contained inside its box */}
-            <div className="keep-dark relative z-10 isolate h-[250px] w-full overflow-hidden rounded-b-2xl bg-[#090b10] [contain:strict] sm:h-[385px]">
+            {/* Zoomed-out Desktop Viewport Preview with Clipped Scrollbars */}
+            <div className="keep-dark relative z-10 h-[250px] w-full overflow-hidden rounded-b-2xl bg-[#07080b] sm:h-[385px]">
               {isIframeLoading && (
                 <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] overflow-hidden bg-white/10">
                   <motion.div
@@ -211,13 +218,12 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
                 </div>
               )}
 
-              <iframe
-                key={activeProject.liveUrl}
+              <ScaledLivePreview
                 src={activeProject.liveUrl}
                 title={`${activeProject.title} live website`}
-                onLoad={() => setLoadedUrl(activeProject.liveUrl)}
-                className="block h-full w-full border-0 bg-[#07080b]"
+                virtualWidth={1060}
                 loading="eager"
+                onLoad={() => setLoadedUrl(activeProject.liveUrl)}
               />
             </div>
 

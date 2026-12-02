@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { PROJECTS, ProjectCategory, ProjectItem } from "@/data/jadion";
 import { Magnetic, updateCursorGlow } from "@/components/Magnetic";
+import { ScaledLivePreview } from "@/components/ScaledLivePreview";
 
 interface PortfolioShowcaseProps {
   onStartProject: (topic?: string) => void;
@@ -28,7 +29,7 @@ const CATEGORIES: ProjectCategory[] = [
 
 function MobileAppPreview({ project }: { project: ProjectItem }) {
   return (
-    <div className="keep-dark relative flex h-[200px] items-center justify-center overflow-hidden rounded-b-xl bg-[#07090d] px-4 py-3 text-[#efebda] sm:h-[245px]">
+    <div className="keep-dark relative flex h-[210px] items-center justify-center overflow-hidden rounded-b-xl bg-[#07090d] px-4 py-3 text-[#efebda] sm:h-[255px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(34,197,94,0.16),transparent_65%)]"
@@ -132,11 +133,11 @@ function ProjectMockScreen({
         </a>
       </div>
 
-      {/* Automatic Scrollable Live Preview strictly contained inside card frame */}
+      {/* Zoomed-out Desktop Live Preview with Clipped Scrollbars */}
       {project.hasLiveEmbed ? (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="relative isolate h-[200px] w-full overflow-hidden rounded-b-xl bg-[#07080b] [contain:strict] sm:h-[245px]"
+          className="relative h-[210px] w-full overflow-hidden rounded-b-xl bg-[#07080b] sm:h-[255px]"
         >
           {!iframeLoaded && (
             <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] overflow-hidden bg-white/10">
@@ -150,11 +151,11 @@ function ProjectMockScreen({
           )}
 
           {shouldMount ? (
-            <iframe
+            <ScaledLivePreview
               src={project.liveUrl}
               title={`${project.title} live preview`}
+              virtualWidth={1060}
               onLoad={() => setIframeLoaded(true)}
-              className="block h-full w-full border-0 bg-[#07080b]"
             />
           ) : (
             <div className="flex h-full flex-col justify-between p-4">
@@ -263,8 +264,12 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
                 whileTap={{ scale: 0.985 }}
                 onMouseMove={updateCursorGlow}
                 onClick={() => setActiveProject(project)}
-                className="liquid-glass-strong cursor-glow-surface group relative flex min-w-0 w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[22px] p-3.5 transition-colors hover:border-white/25 sm:rounded-[26px] sm:p-4"
+                className="cursor-glow-surface group relative flex min-w-0 w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[22px] p-3.5 transition-colors hover:border-white/25 sm:rounded-[26px] sm:p-4"
               >
+                <div
+                  aria-hidden="true"
+                  className="liquid-glass-strong pointer-events-none absolute inset-0 rounded-[22px] sm:rounded-[26px]"
+                />
                 <div className="relative z-10 min-w-0">
                   <ProjectMockScreen project={project} index={idx} />
 
@@ -377,11 +382,12 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
                       Live Preview
                     </span>
                   </div>
-                  <div className="relative isolate h-[240px] w-full overflow-hidden [contain:strict] sm:h-[340px]">
-                    <iframe
+                  <div className="relative h-[260px] w-full overflow-hidden bg-[#07080b] sm:h-[380px]">
+                    <ScaledLivePreview
                       src={activeProject.liveUrl}
                       title={`${activeProject.title} full live preview`}
-                      className="block h-full w-full border-0 bg-[#07080b]"
+                      virtualWidth={1120}
+                      loading="eager"
                     />
                   </div>
                 </div>

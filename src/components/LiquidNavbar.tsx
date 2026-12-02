@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { NAV_LINKS } from "@/data/jadion";
@@ -23,6 +24,11 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
 
+      if (window.location.pathname.startsWith("/services")) {
+        setActiveHref("/#services");
+        return;
+      }
+
       const heroEl = document.getElementById("top");
       const triggerY = window.innerHeight * 0.36;
 
@@ -41,13 +47,16 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 48
       ) {
-        setActiveHref("#contact");
+        setActiveHref("/#contact");
         return;
       }
 
       let matched: string | null = null;
       for (const item of NAV_LINKS) {
-        const el = document.querySelector(item.href);
+        const selector = item.href.startsWith("/#")
+          ? item.href.slice(1)
+          : item.href;
+        const el = document.querySelector(selector);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
         if (rect.top <= triggerY) {
@@ -88,8 +97,8 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
             />
 
             {/* Brand Wordmark */}
-            <a
-              href="#top"
+            <Link
+              href="/#top"
               className="group flex shrink-0 items-center gap-2 rounded-full px-1 py-0.5"
             >
               <Image
@@ -113,7 +122,7 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
               >
                 jadion.net
               </span>
-            </a>
+            </Link>
 
             {/* Desktop Links */}
             <ul className="hidden items-center gap-1 lg:flex">
@@ -124,7 +133,7 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
 
                 return (
                   <li key={item.href}>
-                    <a
+                    <Link
                       href={item.href}
                       onMouseEnter={() => setHoveredHref(item.href)}
                       onMouseLeave={() => setHoveredHref(null)}
@@ -151,7 +160,7 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
                           className="absolute bottom-0.5 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-[#f14c2f] via-[#ff7b61] to-[#f14c2f] shadow-[0_0_10px_rgba(241,76,47,0.85)]"
                         />
                       )}
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
@@ -207,7 +216,7 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
               >
                 <div className="flex flex-col gap-1">
                   {NAV_LINKS.map((item) => (
-                    <a
+                    <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => {
@@ -226,7 +235,7 @@ export function LiquidNavbar({ onStartProject }: LiquidNavbarProps) {
                     >
                       <span>{item.label}</span>
                       <span className="h-2 w-2 rounded-full bg-[#f14c2f]" />
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </motion.div>

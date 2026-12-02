@@ -23,6 +23,11 @@ export interface ProjectItem {
 
 export interface ServiceItem {
   id: string;
+  slug:
+    | "web-development"
+    | "web-applications"
+    | "mobile-app-development"
+    | "custom-software";
   number: string;
   title: string;
   headline: string;
@@ -34,22 +39,39 @@ export interface ServiceItem {
   visualType: "webapp" | "mobile" | "software" | "website";
 }
 
-export interface ProcessStep {
-  step: string;
-  shortTitle: string;
+export interface ServiceDetailPageData {
+  slug:
+    | "web-development"
+    | "web-applications"
+    | "mobile-app-development"
+    | "custom-software";
   title: string;
-  duration: string;
-  summary: string;
-  outputs: string[];
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string[];
+  eyebrow: string;
+  h1: string;
+  heroSummary: string;
+  accent: string;
+  highlights: { title: string; detail: string }[];
+  capabilities: string[];
+  stack: string[];
+  faqs: { question: string; answer: string }[];
 }
 
 export const SITE_CONFIG = {
   brandName: "Jadion",
+  tagline: "Jadion — Web App, Mobile App & Custom Software Development Agency",
   domain: "jadion.net",
   url: "https://jadion.net",
   email: "hello@jadion.net",
   phoneDisplay: process.env.NEXT_PUBLIC_JADION_PHONE || "7895256021",
+  phoneE164: "+917895256021",
   whatsappDigits: process.env.NEXT_PUBLIC_JADION_WHATSAPP || "917895256021",
+  city: "Hapur",
+  region: "Uttar Pradesh",
+  country: "IN",
+  areaServed: ["Hapur", "Uttar Pradesh", "Delhi NCR", "Worldwide"],
   socials: {
     linkedin: "https://www.linkedin.com/in/harish-pal-611982414/",
   },
@@ -74,10 +96,257 @@ export function getGmailComposeUrl(subject?: string, body?: string): string {
 }
 
 export const NAV_LINKS = [
-  { label: "About Us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Selected Work", href: "#work" },
-  { label: "Contact", href: "#contact" },
+  { label: "About Us", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Selected Work", href: "/#work" },
+  { label: "Contact", href: "/#contact" },
+];
+
+export const SERVICE_ROUTES: ServiceDetailPageData[] = [
+  {
+    slug: "web-development",
+    title: "Website Development",
+    metaTitle:
+      "Business Website & Landing Page Development Agency | Jadion",
+    metaDescription:
+      "Jadion builds high-converting business websites, creator portfolios, and SEO-first landing pages engineered in Next.js for speed, clarity, and instant leads.",
+    keywords: [
+      "website development agency",
+      "business website design",
+      "Next.js landing page developer",
+      "SEO website agency Hapur",
+      "high converting websites India",
+    ],
+    eyebrow: "01 • Website Development",
+    h1: "High-Converting Business Websites & Flagship Landing Pages.",
+    heroSummary:
+      "We design and engineer fast, mobile-first websites with editorial typography, Liquid Glass UI, technical SEO, and direct WhatsApp & Gmail conversion flows.",
+    accent: "#F14C2F",
+    highlights: [
+      {
+        title: "Conversion-First Architecture",
+        detail:
+          "Every headline, interactive showcase, and CTA is structured to turn visitors into qualified inquiries without clutter or friction.",
+      },
+      {
+        title: "Technical SEO & Core Web Vitals",
+        detail:
+          "Semantic HTML, canonical URLs, JSON-LD rich results, fast LCP, and responsive layouts built to rank cleanly on Google.",
+      },
+      {
+        title: "60fps Interactive Polish",
+        detail:
+          "Hardware-accelerated motion, live preview stages, and dark/light Liquid Glass surfaces that feel tailored across desktop, tablet, and phone.",
+      },
+    ],
+    capabilities: [
+      "Custom Next.js / React marketing websites & creator portfolios",
+      "Structured JSON-LD schema, Open Graph & sitemap optimization",
+      "Direct WhatsApp, Gmail & interactive inquiry configurators",
+      "Responsive 320px–4K layouts with dark & light theme support",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel Edge"],
+    faqs: [
+      {
+        question: "How fast can Jadion launch a custom business website?",
+        answer:
+          "Most custom business websites and landing page systems move from architecture and visual direction to production deployment within 1 to 2 weeks, depending on page count and interactive scope.",
+      },
+      {
+        question: "Are Jadion websites optimized for Google SEO out of the box?",
+        answer:
+          "Yes. Every build includes clean heading hierarchy, dynamic sitemaps, canonical metadata, Open Graph tags, Schema.org structured data, and fast Core Web Vitals.",
+      },
+      {
+        question: "Do you work with local businesses in Hapur / Delhi NCR and global clients?",
+        answer:
+          "Yes. We partner directly with founders and local businesses across Hapur, Uttar Pradesh, Delhi NCR, and international teams worldwide.",
+      },
+    ],
+  },
+  {
+    slug: "web-applications",
+    title: "Web Applications",
+    metaTitle:
+      "Custom SaaS & Full-Stack Web Application Development | Jadion",
+    metaDescription:
+      "Full-stack Next.js, React, and TypeScript web applications engineered by Jadion — SaaS platforms, AI tools, real-time dashboards, and scalable APIs.",
+    keywords: [
+      "web application development agency",
+      "custom SaaS development",
+      "Next.js full stack agency",
+      "React TypeScript web app developers",
+      "AI web app development",
+    ],
+    eyebrow: "02 • Web Applications",
+    h1: "Custom SaaS Platforms & Full-Stack Web Applications Built to Scale.",
+    heroSummary:
+      "From AI-powered career tools and curated deal engines to real-time customer portals — we engineer sub-second React and Next.js web apps with clean databases and APIs.",
+    accent: "#38BDF8",
+    highlights: [
+      {
+        title: "Full-Stack TypeScript Reliability",
+        detail:
+          "End-to-end type safety across App Router frontends, REST/GraphQL endpoints, authentication, and PostgreSQL/Supabase schemas.",
+      },
+      {
+        title: "AI & Real-Time Workflows",
+        detail:
+          "Integrate LLM pipelines, automated data feeds, smart filtering, and instant state updates without sluggish page reloads.",
+      },
+      {
+        title: "Production-Grade UX",
+        detail:
+          "Calm, high-clarity interfaces designed for daily power users on both desktop monitors and mobile browsers.",
+      },
+    ],
+    capabilities: [
+      "Multi-tenant SaaS dashboards, billing & role-based access",
+      "AI-assisted document, resume, and workflow web tools",
+      "Automated indexing engines, search & filter workspaces",
+      "Edge deployment, analytics & observability setup",
+    ],
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "OpenAI / Gemini"],
+    faqs: [
+      {
+        question: "What kind of web applications does Jadion specialize in?",
+        answer:
+          "We build SaaS MVPs, AI productivity tools (like ResumeRewire), automated deal/commerce platforms (like AMZ Jadion), client portals, and internal operational dashboards.",
+      },
+      {
+        question: "Can you take an existing web app and rebuild or scale it?",
+        answer:
+          "Yes. We regularly audit slow or brittle web apps, upgrade their UI/UX and Core Web Vitals, and refactor APIs and databases for cleaner long-term velocity.",
+      },
+      {
+        question: "Do we own the source code and repository?",
+        answer:
+          "100%. Every build is delivered cleanly in your GitHub repository with production deployment on Vercel or your preferred cloud.",
+      },
+    ],
+  },
+  {
+    slug: "mobile-app-development",
+    title: "Mobile App Development",
+    metaTitle:
+      "Android & iOS Mobile App Development Agency | Jadion",
+    metaDescription:
+      "Jadion builds fast, native-feel Android (Kotlin) and cross-platform iOS/Android (React Native & Expo) mobile apps engineered for daily reliability.",
+    keywords: [
+      "mobile app development agency",
+      "Android Kotlin app developer",
+      "iOS React Native agency",
+      "cross platform mobile app development",
+      "mobile app developers India",
+    ],
+    eyebrow: "03 • Mobile App Development",
+    h1: "Native Android & Cross-Platform iOS Mobile Apps Users Open Daily.",
+    heroSummary:
+      "We engineer lightweight native Kotlin Android utilities and fluid React Native / Expo iOS & Android apps with offline resilience, real-time sync, and crisp gesture physics.",
+    accent: "#22C55E",
+    highlights: [
+      {
+        title: "Native & Cross-Platform Craft",
+        detail:
+          "Whether pure Kotlin for deep Android system telemetry or React Native & Expo for unified iOS/Android releases, performance comes first.",
+      },
+      {
+        title: "Zero-Bloat Telemetry & Sync",
+        detail:
+          "Efficient background data handling, secure authentication, push notifications, and instant WhatsApp/deep-link handoffs.",
+      },
+      {
+        title: "Store-Ready Delivery",
+        detail:
+          "Clean signing, store asset preparation, and release pipelines for Google Play Store and Apple App Store.",
+      },
+    ],
+    capabilities: [
+      "Native Android engineering in Kotlin & Jetpack",
+      "Cross-platform iOS & Android apps in React Native / Expo",
+      "Real-time APIs, payments, push notifications & deep linking",
+      "Device QA across screen sizes and network conditions",
+    ],
+    stack: ["Kotlin", "React Native", "Expo", "Push APIs", "Supabase"],
+    faqs: [
+      {
+        question: "Should I choose native Kotlin or React Native for my mobile app?",
+        answer:
+          "If you need deep Android OS/hardware integration or ultra-lightweight utility performance, native Kotlin is ideal. If you want simultaneous iOS and Android launches from a shared codebase, React Native with Expo delivers fast iteration.",
+      },
+      {
+        question: "Can Jadion connect the mobile app to a web dashboard or existing backend?",
+        answer:
+          "Yes. We frequently pair mobile apps with Next.js admin panels and unified REST/PostgreSQL APIs so your web and mobile data stay synchronized in real time.",
+      },
+      {
+        question: "Do you handle Play Store and App Store publishing?",
+        answer:
+          "Yes, we assist with production builds, signing keys, store metadata, and review readiness.",
+      },
+    ],
+  },
+  {
+    slug: "custom-software",
+    title: "Custom Software & Automation",
+    metaTitle:
+      "Custom Software, Internal Tools & AI Automation Agency | Jadion",
+    metaDescription:
+      "Replace manual spreadsheets and repetitive workflows with bespoke internal tools, CRM/WhatsApp automations, scrapers, and AI software engineered by Jadion.",
+    keywords: [
+      "custom software development agency",
+      "internal business tools developer",
+      "WhatsApp CRM automation",
+      "AI workflow engineering",
+      "bespoke software India",
+    ],
+    eyebrow: "04 • Custom Software & Automation",
+    h1: "Bespoke Internal Software, Data Pipelines & AI Automation Engines.",
+    heroSummary:
+      "We replace fragmented spreadsheets and manual operational bottlenecks with custom software tailored cleanly around how your team works and scales.",
+    accent: "#F59E0B",
+    highlights: [
+      {
+        title: "Automated Pipelines & Scrapers",
+        detail:
+          "Scheduled data ingestion, price-drop monitoring, catalog formatting, and webhook synchronization built for continuous reliability.",
+      },
+      {
+        title: "Custom Admin & Ops Portals",
+        detail:
+          "Role-based permissions, audit logs, billing workflows, and clean dashboards designed around your exact business rules.",
+      },
+      {
+        title: "AI Agent & Messaging Workflows",
+        detail:
+          "Connect OpenAI/Gemini workflows with WhatsApp, Razorpay/Stripe, and CRM hooks to automate repetitive coordination.",
+      },
+    ],
+    capabilities: [
+      "Automated deal, catalog & data ingestion engines",
+      "Custom admin panels, permission systems & reporting",
+      "WhatsApp, Razorpay/Stripe & REST webhook automations",
+      "AI document processing, enrichment & workflow agents",
+    ],
+    stack: ["Node.js", "Python", "Workers", "Webhooks", "OpenAI / Gemini"],
+    faqs: [
+      {
+        question: "How is custom software better than stitching together no-code tools?",
+        answer:
+          "No-code tools work for simple prototypes, but become expensive and fragile at scale. Custom Node.js, Python, and TypeScript software gives you full control, zero per-task SaaS markups, and exact business logic.",
+      },
+      {
+        question: "Can you automate WhatsApp lead routing and CRM updates?",
+        answer:
+          "Yes. We wire direct WhatsApp conversion flows, pre-filled inquiry payloads, and webhook automations into your CRM or operational inbox.",
+      },
+      {
+        question: "How do we start scoping a custom software build?",
+        answer:
+          "Share your current bottleneck via WhatsApp or Gmail (`hello@jadion.net`), and we map out the technical architecture, milestones, and fixed delivery scope.",
+      },
+    ],
+  },
 ];
 
 export const HERO_FLOATING_BADGES = [
@@ -142,6 +411,7 @@ export const CAPABILITY_PILLS = [
 export const SERVICES_STACK: ServiceItem[] = [
   {
     id: "website-development",
+    slug: "web-development",
     number: "01",
     title: "WEBSITE DEVELOPMENT",
     headline: "Flagship agency, startup & brand websites built to win clients.",
@@ -160,6 +430,7 @@ export const SERVICES_STACK: ServiceItem[] = [
   },
   {
     id: "web-apps",
+    slug: "web-applications",
     number: "02",
     title: "WEB APPS",
     headline: "Full-stack platforms built for speed, clarity, and scale.",
@@ -178,6 +449,7 @@ export const SERVICES_STACK: ServiceItem[] = [
   },
   {
     id: "mobile-apps",
+    slug: "mobile-app-development",
     number: "03",
     title: "MOBILE APPS",
     headline: "Native-feel iOS & Android experiences users open daily.",
@@ -196,6 +468,7 @@ export const SERVICES_STACK: ServiceItem[] = [
   },
   {
     id: "custom-softwares",
+    slug: "custom-software",
     number: "04",
     title: "CUSTOM SOFTWARES",
     headline: "Tailored internal tools, automations & AI-powered workflows.",
@@ -394,45 +667,6 @@ export const PROJECTS: ProjectItem[] = [
     mockHeadline: "Real-time mobile data telemetry in Kotlin.",
     mockSubcopy: "Lightweight native Android utility tracking cellular and Wi-Fi usage.",
     mockUiType: "mobile",
-  },
-];
-
-export const PROCESS_STEPS: ProcessStep[] = [
-  {
-    step: "01",
-    shortTitle: "Discovery",
-    title: "Discovery & Architecture",
-    duration: "Day 1–2",
-    summary:
-      "We map your business goals, user bottlenecks, conversion paths, and exact technical stack — zero fluff or endless meetings.",
-    outputs: ["Scope & Conversion Blueprint", "Database & Stack Spec", "Delivery Timeline"],
-  },
-  {
-    step: "02",
-    shortTitle: "Prototype",
-    title: "UI/UX Liquid Prototype",
-    duration: "Day 3–5",
-    summary:
-      "High-contrast typography, tactile motion choreography, and responsive mobile/desktop frames validated before heavy engineering.",
-    outputs: ["Interactive Design System", "Motion & UI Specs", "Mobile-First Layouts"],
-  },
-  {
-    step: "03",
-    shortTitle: "Build",
-    title: "Full-Stack Engineering",
-    duration: "Week 1–3",
-    summary:
-      "Clean TypeScript, React/Next.js or React Native builds with hardware-accelerated 60fps animations, APIs, and WhatsApp/CRM workflows.",
-    outputs: ["Production Frontend & APIs", "60fps GSAP/Motion Pass", "QA Across Devices"],
-  },
-  {
-    step: "04",
-    shortTitle: "Launch",
-    title: "Launch, SEO & Scale",
-    duration: "Go-Live+",
-    summary:
-      "Edge deployment, Core Web Vitals optimization, Google Search Console & analytics wiring, and ongoing iteration support.",
-    outputs: ["Edge Hosting & SSL", "Structured SEO & Analytics", "Post-Launch Support"],
   },
 ];
 

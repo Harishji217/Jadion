@@ -1,9 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, MotionValue, useScroll, useTransform } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
   Check,
   Code2,
   Cpu,
@@ -171,7 +173,7 @@ function StackedServiceCard({
               ))}
             </ul>
 
-            <div className="mt-4 sm:mt-6">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-6">
               <Magnetic strength={0.22}>
                 <button
                   type="button"
@@ -182,6 +184,14 @@ function StackedServiceCard({
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </Magnetic>
+
+              <Link
+                href={`/services/${service.slug}`}
+                className="inline-flex items-center gap-1 rounded-full border border-white/12 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[#efebda]/75 transition hover:border-[#f14c2f]/50 hover:text-white sm:px-3.5 sm:py-2 sm:text-[11px]"
+              >
+                <span>Explore</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </Link>
             </div>
           </div>
 

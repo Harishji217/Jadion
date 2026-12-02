@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -12,7 +13,13 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { NAV_LINKS, SITE_CONFIG, getGmailComposeUrl, getWhatsAppUrl } from "@/data/jadion";
+import {
+  NAV_LINKS,
+  SERVICE_ROUTES,
+  SITE_CONFIG,
+  getGmailComposeUrl,
+  getWhatsAppUrl,
+} from "@/data/jadion";
 import { Magnetic, updateCursorGlow } from "@/components/Magnetic";
 
 interface ConversionAndFooterProps {
@@ -234,24 +241,47 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
               </address>
             </div>
 
-            {/* Quick Links */}
+            {/* Quick Links & Services */}
             <div className="md:col-span-4">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#07080b]/65">
-                Navigation
+              <div className="grid grid-cols-2 gap-6">
+                <div>
+                  <div className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#07080b]/65">
+                    Navigation
+                  </div>
+                  <ul className="mt-4 space-y-2.5">
+                    {NAV_LINKS.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#07080b] transition hover:translate-x-1"
+                        >
+                          <span>{link.label}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition group-hover:opacity-100" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <div className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#07080b]/65">
+                    Services
+                  </div>
+                  <ul className="mt-4 space-y-2.5">
+                    {SERVICE_ROUTES.map((srv) => (
+                      <li key={srv.slug}>
+                        <Link
+                          href={`/services/${srv.slug}`}
+                          className="group inline-flex items-center gap-1 text-sm font-bold text-[#07080b] transition hover:translate-x-1"
+                        >
+                          <span>{srv.title}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60 transition group-hover:opacity-100" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <ul className="mt-4 space-y-2.5">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#07080b] transition hover:translate-x-1"
-                    >
-                      <span>{link.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition group-hover:opacity-100" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
 
             {/* LinkedIn Only */}
