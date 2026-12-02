@@ -261,6 +261,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
                   key={badge.id}
                   style={badgeTransforms[i]}
                   whileHover={{ y: -4, scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 360, damping: 24 }}
                   onMouseMove={updateCursorGlow}
                   className="liquid-glass-pill cursor-glow-surface flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5"

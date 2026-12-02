@@ -261,6 +261,7 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.28, delay: idx * 0.04 }}
                 whileHover={{ y: -5 }}
+                whileTap={{ scale: 0.985 }}
                 onMouseMove={updateCursorGlow}
                 onClick={() => setActiveProject(project)}
                 className="liquid-glass-strong cursor-glow-surface group relative flex cursor-pointer flex-col justify-between rounded-[26px] p-4 transition-colors hover:border-white/25"

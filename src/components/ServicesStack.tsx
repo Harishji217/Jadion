@@ -93,8 +93,8 @@ function StackedServiceCard({
   onStartProject: (serviceTitle?: string) => void;
 }) {
   const isLast = index === total - 1;
-  const fadeStart = index / total + 0.08;
-  const fadeEnd = Math.min(1, (index + 1) / total + 0.04);
+  const fadeStart = index / total;
+  const fadeEnd = Math.min(1, (index + 0.72) / total);
 
   const scale = useTransform(
     stackProgress,
@@ -104,7 +104,7 @@ function StackedServiceCard({
   const contentOpacity = useTransform(
     stackProgress,
     [fadeStart, fadeEnd],
-    [1, isLast ? 1 : 0.08]
+    [1, isLast ? 1 : 0]
   );
 
   return (
@@ -240,6 +240,7 @@ export function ServicesStack({ onStartProject }: ServicesStackProps) {
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: idx * 0.04 }}
                 whileHover={{ y: -3, scale: 1.04 }}
+                whileTap={{ scale: 0.95 }}
                 onMouseMove={updateCursorGlow}
                 className="liquid-glass-pill cursor-glow-surface inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[#efebda] sm:text-[13px]"
               >
