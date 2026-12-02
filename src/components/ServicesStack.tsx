@@ -93,8 +93,8 @@ function StackedServiceCard({
   onStartProject: (serviceTitle?: string) => void;
 }) {
   const isLast = index === total - 1;
-  const fadeStart = index / total + 0.08;
-  const fadeEnd = Math.min(1, (index + 1) / total + 0.05);
+  const fadeStart = Math.min(0.95, (index + 0.35) / total);
+  const fadeEnd = Math.min(1, (index + 1) / total);
 
   const scale = useTransform(
     stackProgress,
@@ -104,7 +104,7 @@ function StackedServiceCard({
   const contentOpacity = useTransform(
     stackProgress,
     [fadeStart, fadeEnd],
-    [1, isLast ? 1 : 0.78]
+    [1, isLast ? 1 : 0.2]
   );
 
   return (

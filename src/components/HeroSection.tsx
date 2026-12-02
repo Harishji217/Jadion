@@ -198,8 +198,8 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
               </a>
             </div>
 
-            {/* Scrollable Live Website Viewport with clipped scrollbars */}
-            <div className="keep-dark relative z-10 h-[250px] w-full overflow-hidden rounded-b-2xl bg-[#090b10] [clip-path:inset(0)] sm:h-[385px]">
+            {/* Scrollable Live Website Viewport strictly contained inside its box */}
+            <div className="keep-dark relative z-10 isolate h-[250px] w-full overflow-hidden rounded-b-2xl bg-[#090b10] [contain:strict] sm:h-[385px]">
               {isIframeLoading && (
                 <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] overflow-hidden bg-white/10">
                   <motion.div
@@ -216,7 +216,7 @@ export function HeroSection({ onStartProject }: HeroSectionProps) {
                 src={activeProject.liveUrl}
                 title={`${activeProject.title} live website`}
                 onLoad={() => setLoadedUrl(activeProject.liveUrl)}
-                className="h-[calc(181.82%+34px)] w-[calc(181.82%+34px)] origin-top-left scale-[0.55] border-0 bg-[#07080b] sm:h-[calc(142.86%+28px)] sm:w-[calc(142.86%+28px)] sm:scale-[0.7]"
+                className="block h-[181.82%] w-[181.82%] origin-top-left scale-[0.55] border-0 bg-[#07080b] sm:h-[142.86%] sm:w-[142.86%] sm:scale-[0.7]"
                 loading="eager"
               />
             </div>

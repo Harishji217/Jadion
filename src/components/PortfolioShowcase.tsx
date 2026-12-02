@@ -132,11 +132,11 @@ function ProjectMockScreen({
         </a>
       </div>
 
-      {/* Automatic Scrollable Live Preview for Websites & Web Apps (zero visible scrollbars) */}
+      {/* Automatic Scrollable Live Preview strictly contained inside card frame */}
       {project.hasLiveEmbed ? (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="relative h-[200px] w-full overflow-hidden rounded-b-xl bg-[#07080b] [clip-path:inset(0)] sm:h-[245px]"
+          className="relative isolate h-[200px] w-full overflow-hidden rounded-b-xl bg-[#07080b] [contain:strict] sm:h-[245px]"
         >
           {!iframeLoaded && (
             <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] overflow-hidden bg-white/10">
@@ -154,7 +154,7 @@ function ProjectMockScreen({
               src={project.liveUrl}
               title={`${project.title} live preview`}
               onLoad={() => setIframeLoaded(true)}
-              className="h-[calc(192.3%+34px)] w-[calc(192.3%+34px)] origin-top-left scale-[0.52] border-0 bg-[#07080b] sm:h-[calc(166.67%+34px)] sm:w-[calc(166.67%+34px)] sm:scale-[0.6]"
+              className="block h-[192.31%] w-[192.31%] origin-top-left scale-[0.52] border-0 bg-[#07080b] sm:h-[166.67%] sm:w-[166.67%] sm:scale-[0.6]"
             />
           ) : (
             <div className="flex h-full flex-col justify-between p-4">
@@ -377,11 +377,11 @@ export function PortfolioShowcase({ onStartProject }: PortfolioShowcaseProps) {
                       Live Preview
                     </span>
                   </div>
-                  <div className="h-[240px] w-full overflow-hidden sm:h-[340px]">
+                  <div className="relative isolate h-[240px] w-full overflow-hidden [contain:strict] sm:h-[340px]">
                     <iframe
                       src={activeProject.liveUrl}
                       title={`${activeProject.title} full live preview`}
-                      className="h-[calc(133.33%+28px)] w-[calc(133.33%+28px)] origin-top-left scale-[0.75] border-0 bg-[#07080b]"
+                      className="block h-[133.33%] w-[133.33%] origin-top-left scale-[0.75] border-0 bg-[#07080b]"
                     />
                   </div>
                 </div>
