@@ -31,16 +31,16 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
   };
 
   return (
-    <div id="contact" className="relative pt-12">
+    <div id="contact" className="relative pt-8 sm:pt-12">
       {/* Closing Liquid Glass Conversion Banner */}
-      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24">
+      <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-24">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           onMouseMove={updateCursorGlow}
-          className="liquid-glass-strong cursor-glow-surface relative overflow-hidden rounded-[32px] p-6 sm:p-10 lg:p-14"
+          className="liquid-glass-strong cursor-glow-surface relative overflow-hidden rounded-[26px] p-5 sm:rounded-[32px] sm:p-10 lg:p-14"
         >
           {/* Ambient vermilion bloom */}
           <div
@@ -52,27 +52,27 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
             className="pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-[#38bdf8]/10 blur-[110px]"
           />
 
-          <div className="relative z-10 grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <h2 className="font-[family-name:var(--font-impact)] text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-white sm:text-6xl">
+          <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+            <div className="min-w-0 lg:col-span-7">
+              <h2 className="font-[family-name:var(--font-impact)] text-[1.9rem] font-extrabold uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Ready to Bring Your{" "}
                 <span className="text-[#f14c2f]">Vision to Life?</span>
               </h2>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#efebda]/75 sm:text-base">
+              <p className="mt-3 max-w-xl text-xs leading-relaxed text-[#efebda]/75 sm:mt-4 sm:text-base">
                 Whether you&apos;re launching a flagship website or scaling a
                 full-stack web or mobile product globally — Jadion ships clean,
                 fast, and conversion-obsessed builds within days.
               </p>
 
               {/* Direct Conversion Action Buttons: WhatsApp + Email */}
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-3.5">
                 <Magnetic strength={0.26}>
                   <a
                     href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="liquid-glass-cta group inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold text-white transition hover:scale-[1.03]"
+                    className="liquid-glass-cta group inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold text-white transition hover:scale-[1.03] sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Chat on WhatsApp</span>
@@ -88,7 +88,7 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="liquid-glass inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-medium text-[#efebda] transition hover:border-white/30 hover:bg-white/10"
+                    className="liquid-glass inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-medium text-[#efebda] transition hover:border-white/30 hover:bg-white/10 sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
                   >
                     <Mail className="h-4 w-4 text-[#f14c2f]" />
                     <span>{SITE_CONFIG.email}</span>
@@ -98,8 +98,8 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
             </div>
 
             {/* Interactive Quick Inquiry Glass Card */}
-            <div className="lg:col-span-5">
-              <div className="keep-dark rounded-3xl border border-white/15 bg-[#0b0d13]/85 p-5 text-[#efebda] backdrop-blur-xl sm:p-6">
+            <div className="min-w-0 lg:col-span-5">
+              <div className="keep-dark rounded-2xl border border-white/15 bg-[#0b0d13]/85 p-4 text-[#efebda] backdrop-blur-xl sm:rounded-3xl sm:p-6">
                 {sent ? (
                   <div className="py-6 text-center">
                     <CheckCircle2 className="mx-auto h-9 w-9 text-[#4ade80]" />
@@ -136,14 +136,14 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
                   </div>
                 ) : (
                   <form onSubmit={handleQuickSubmit} className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-[#f14c2f]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-[#f14c2f]">
                         Quick Project Brief
                       </span>
                       <button
                         type="button"
                         onClick={onStartProject}
-                        className="font-mono text-[10px] text-[#efebda]/60 underline hover:text-white"
+                        className="whitespace-nowrap font-mono text-[10px] text-[#efebda]/60 underline hover:text-white"
                       >
                         Full Configurator ↗
                       </button>
