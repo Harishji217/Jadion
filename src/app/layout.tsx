@@ -151,7 +151,7 @@ export default function RootLayout({
     ],
   };
 
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-WGS42PGR";
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-KHGC9WGV";
 
   return (
     <html
