@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleTagManager } from "@next/third-parties/google";
 import {
   Space_Grotesk,
   Plus_Jakarta_Sans,
@@ -150,12 +151,15 @@ export default function RootLayout({
     ],
   };
 
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-WGS42PGR";
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${barlowCondensed.variable} ${jetbrainsMono.variable}`}
     >
+      <GoogleTagManager gtmId={gtmId} />
       <head>
         <script
           dangerouslySetInnerHTML={{

@@ -73,7 +73,7 @@ export const SITE_CONFIG = {
   country: "IN",
   areaServed: ["Hapur", "Uttar Pradesh", "Delhi NCR", "Worldwide"],
   socials: {
-    linkedin: "https://www.linkedin.com/in/harish-pal-611982414/",
+    linkedin: "https://www.linkedin.com/company/144221127/",
   },
 };
 

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Mail, MessageCircle, Send, X } from "lucide-react";
 import { SITE_CONFIG, getGmailComposeUrl, getWhatsAppUrl } from "@/data/jadion";
+import { trackGenerateLead } from "@/lib/analytics";
 
 interface ProjectInquiryModalProps {
   open: boolean;
@@ -49,6 +50,7 @@ export function ProjectInquiryModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    trackGenerateLead("inquiry_form");
     setSubmitted(true);
   };
 
@@ -113,6 +115,7 @@ export function ProjectInquiryModal({
                 href={buildWhatsAppInquiry()}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackGenerateLead("whatsapp_cta")}
                 className="liquid-glass-cta flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-xs font-semibold text-white sm:text-sm"
               >
                 <MessageCircle className="h-4 w-4" />
@@ -148,6 +151,7 @@ export function ProjectInquiryModal({
                     href={buildWhatsAppInquiry()}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackGenerateLead("whatsapp_cta")}
                     className="liquid-glass-cta inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-white"
                   >
                     <MessageCircle className="h-4 w-4" />

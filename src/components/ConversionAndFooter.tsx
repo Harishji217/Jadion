@@ -21,6 +21,7 @@ import {
   getWhatsAppUrl,
 } from "@/data/jadion";
 import { Magnetic, updateCursorGlow } from "@/components/Magnetic";
+import { trackGenerateLead } from "@/lib/analytics";
 
 interface ConversionAndFooterProps {
   onStartProject: () => void;
@@ -34,6 +35,7 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
 
   const handleQuickSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    trackGenerateLead("inquiry_form");
     setSent(true);
   };
 
@@ -79,6 +81,7 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
                     href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackGenerateLead("whatsapp_cta")}
                     className="liquid-glass-cta group inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold text-white transition hover:scale-[1.03] sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
                   >
                     <MessageCircle className="h-4 w-4" />
@@ -124,6 +127,7 @@ export function ConversionAndFooter({ onStartProject }: ConversionAndFooterProps
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackGenerateLead("whatsapp_cta")}
                         className="liquid-glass-cta rounded-full px-4 py-2 text-xs font-semibold text-white"
                       >
                         Send via WhatsApp
