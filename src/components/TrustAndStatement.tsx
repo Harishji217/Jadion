@@ -198,7 +198,7 @@ export function TrustAndStatement() {
   return (
     <section id="about" className="relative py-12 sm:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        {/* Continuously Moving Downward Parabolic Arch of Official Partner Logos */}
+        {/* Continuously Moving Downward Parabolic Arch of Platform Logos */}
         <MovingParabolaTrack />
 
         <motion.div
@@ -209,11 +209,14 @@ export function TrustAndStatement() {
           className="mt-1 text-center"
         >
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#efebda]/60 sm:text-xs sm:tracking-[0.22em]">
-            Trusted Creative Partners &amp; Brands
+            Built for learners like those on:
+          </p>
+          <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-[#efebda]/65 sm:text-sm">
+            Designed around how students actually study, practice, and stay consistent across major learning platforms.
           </p>
         </motion.div>
 
-        {/* Shorter, Curvier Liquid Glass Partner Bar */}
+        {/* Shorter, Curvier Liquid Glass Logo Bar */}
         <div
           onMouseMove={updateCursorGlow}
           className="liquid-glass cursor-glow-surface relative mx-auto mt-4 max-w-3xl overflow-hidden rounded-[32px] py-3 sm:mt-5 sm:rounded-[36px] sm:py-3.5"
@@ -233,6 +236,10 @@ export function TrustAndStatement() {
             ))}
           </div>
         </div>
+
+        <p className="mt-3 text-center font-mono text-[10px] tracking-[0.04em] text-[#efebda]/45 sm:text-[11px]">
+          Not affiliated with or endorsed by these platforms.
+        </p>
       </div>
 
       {/* Scroll-Driven Narrative Statement */}
